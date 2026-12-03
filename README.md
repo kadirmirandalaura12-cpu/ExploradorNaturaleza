@@ -343,7 +343,3 @@ app/src/main/java/com/upb/exploradornaturaleza/
 2. Abrir la carpeta en Android Studio y esperar el Sync de Gradle.
 3. Ejecutar con ▶ Run en un emulador con internet (API 24 o superior).
 4. Ninguna de las 3 APIs necesita API key.
-
-## Evidencia de IA
-
-La conversación completa con la IA está en la carpeta `scripts/`.
