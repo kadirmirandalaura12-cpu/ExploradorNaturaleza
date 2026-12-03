@@ -293,6 +293,30 @@ erDiagram
 - `datos_gato_cache`: copia de lo último que llegó de Cat Facts; se puede reconstruir desde la API.
 - Son tablas independientes (sin relación) a propósito: la caché se puede borrar sin perder los favoritos.
 
+## Versiones y decisiones técnicas
+
+| Herramienta | Versión |
+|---|---|
+| AGP | 9.5.3 (Kotlin integrado) |
+| Kotlin | 2.2.10 |
+| Retrofit / converter-gson | 2.9.0 |
+| OkHttp logging-interceptor | 4.11.0 |
+| Coroutines | 1.7.1 |
+| Room | 2.8.5 con KSP 2.3.6 |
+| Navigation Compose | 2.9.6 |
+
+- **KSP en lugar de kapt:** el manual usa Room 2.6.1 con kapt sobre Kotlin 1.9 y AGP 8. Este proyecto usa AGP 9, cuyo Kotlin integrado no es compatible con el plugin kapt, por eso Room se procesa con KSP. Entity, DAO, Database, Flow y suspend se escriben igual que en el manual; solo cambia `kapt(...)` por `ksp(...)`.
+- **Base de datos en versión 1:** las dos tablas se crean juntas, por eso no hace falta migración.
+- **Fuente única de verdad:** los datos de gatos se muestran siempre desde Room; la API solo llena la caché.
+
+## Cómo probar sin internet
+
+1. Abrir la app con internet y entrar a **Animales** (se guardan los 10 datos de gatos).
+2. Marcar algunas razas como favoritas con el corazón.
+3. Activar el modo avión y cerrar la app.
+4. Abrir de nuevo: los datos de gatos y las favoritas siguen visibles; aparece el error con **Reintentar** para las razas.
+5. Para ver la base de datos: View → Tool Windows → App Inspection → Database Inspector → `explorador.db`.
+
 ## Estructura del proyecto
 
 ```

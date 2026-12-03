@@ -1,5 +1,6 @@
 package com.upb.exploradornaturaleza.data
 
+import com.upb.exploradornaturaleza.data.local.DatoGatoCacheEntity
 import com.upb.exploradornaturaleza.data.remote.ClimaResponseDto
 import com.upb.exploradornaturaleza.data.remote.DatoGatoDto
 import com.upb.exploradornaturaleza.data.remote.RazasResponseDto
@@ -22,3 +23,9 @@ fun RazasResponseDto.aRazas(): List<Raza> =
 
 fun DatoGatoDto.aDatoGato(): DatoGato =
     DatoGato(texto = fact, longitud = length)
+
+fun DatoGato.aEntidadCache(): DatoGatoCacheEntity =
+    DatoGatoCacheEntity(texto = texto, longitud = longitud)
+
+fun DatoGatoCacheEntity.aDatoGato(): DatoGato =
+    DatoGato(texto = texto, longitud = longitud)
